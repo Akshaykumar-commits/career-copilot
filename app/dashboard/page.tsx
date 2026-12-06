@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { Icon } from "@/components/icons";
 import { LogoutButton } from "@/components/logout-button";
@@ -23,6 +24,6 @@ export default async function DashboardPage() {
   return <div className="site-shell dashboard-shell"><header className="dashboard-topbar"><div className="container dashboard-topbar-inner"><Brand/><div className="account-actions">{user?.email && <span className="account-email">{user.email}</span>}{user && <form action={logout}><LogoutButton/></form>}</div></div></header><main className="container dashboard">
     <div className="dash-heading"><div><span className="section-kicker">Your workspace</span><h1>{name ? `Welcome, ${name.split(" ")[0]}` : "Your next step starts here"}</h1><p>Pick a place to focus. We’ll help you move forward.</p></div></div>
     {!configured && <p className="not-configured">Connect your Supabase project to enable sign in. Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to <code>.env.local</code>, then restart the app.</p>}
-    <section><div className="section-heading"><span className="section-label">01 / 05</span><h2>Career services</h2><p>Everything you need to prepare for your next opportunity.</p></div><div className="feature-grid">{features.map(item=><article className="feature-card coming" key={item.title} tabIndex={0}><div className="card-top"><div className="feature-icon"><Icon name={item.icon}/></div><span className="coming-label">Coming soon</span></div><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>
+    <section><div className="section-heading"><span className="section-label">01 / 05</span><h2>Career services</h2><p>Everything you need to prepare for your next opportunity.</p></div><div className="feature-grid">{features.map((item,index)=>{const content=<><div className="card-top"><div className="feature-icon"><Icon name={item.icon}/></div><span className="coming-label">{index===0?"Start practice":"Coming soon"}</span></div><h3>{item.title}</h3><p>{item.detail}</p></>;return index===0?<Link className="feature-card feature-card-link" href="/interview" key={item.title}>{content}</Link>:<article className="feature-card coming" key={item.title}>{content}</article>;})}</div></section>
   </main><footer className="footer"><div className="container">Built for students preparing for placements.</div></footer></div>;
 }

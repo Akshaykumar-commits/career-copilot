@@ -50,3 +50,26 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+-- Interview practice sessions. Users can read and add only their own sessions.
+create table if not exists public.interview_sessions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  role text not null,
+  answers jsonb not null,
+  created_at timestamp not null default now()
+);
+
+alter table public.interview_sessions enable row level security;
+
+create policy "Users can read their own interview sessions"
+  on public.interview_sessions for select
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "Users can insert their own interview sessions"
+  on public.interview_sessions for insert
+  to authenticated
+  with check ((select auth.uid()) = user_id);
+
+grant select, insert on public.interview_sessions to authenticated;

@@ -144,6 +144,32 @@ a { color: inherit; }
 .site-shell .dashboard .coming-label { animation:tag-pulse .32s ease-out .18s 1 both; }
 @keyframes tag-pulse { 0% {transform:scale(.96)}55% {transform:scale(1.05)}100% {transform:scale(1)} }
 .site-shell .dashboard .feature-card:focus-visible { outline:3px solid #3b82f6;outline-offset:4px; }
+.site-shell .dashboard .feature-card-link { display:block;color:inherit;text-decoration:none;cursor:pointer; }
+.site-shell .dashboard .feature-card.coming { cursor:default; }
+.site-shell .dashboard .feature-card.coming:hover { transform:none;border-color:var(--border);box-shadow:0 8px 26px rgba(15,23,42,.04); }
+.site-shell .interview-main { flex:1;display:grid;place-items:center;padding-block:72px; }
+.site-shell .interview-card { width:min(680px,100%);padding:36px;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.05); }
+.site-shell .interview-back { display:inline-block;margin-bottom:28px;color:var(--body);font-size:14px;text-decoration:none; }
+.site-shell .interview-back:hover { color:var(--accent); }
+.site-shell .interview-card .section-kicker { display:block;margin-bottom:10px;color:var(--body);font-size:13px; }
+.site-shell .interview-card h1 { margin:0;color:var(--heading);font-size:32px;line-height:1.2;letter-spacing:-.04em; }
+.site-shell .interview-description { margin:12px 0 26px;color:var(--body);font-size:16px;line-height:1.6; }
+.site-shell .interview-role-list { display:grid;gap:12px; }
+.site-shell .interview-role-button { width:100%;min-height:56px;justify-content:space-between;border-radius:10px;font-size:16px; }
+.site-shell .interview-progress { margin:15px 0 8px;color:var(--body);font-size:14px;font-weight:600; }
+.site-shell .interview-progress-track { height:7px;overflow:hidden;border-radius:99px;background:var(--dot-fade); }
+.site-shell .interview-progress-track span { display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s ease; }
+.site-shell .interview-question { margin:25px 0 20px;color:var(--heading);font-size:21px;font-weight:600;line-height:1.5; }
+.site-shell .interview-answer-label { margin-bottom:16px; }
+.site-shell .interview-answer-label textarea { display:block;width:100%;margin-top:8px;padding:13px;border:1px solid var(--border);border-radius:10px;color:var(--heading);background:#fff;font:inherit;line-height:1.55;resize:vertical; }
+.site-shell .interview-answer-label textarea:focus { outline:2px solid var(--accent);outline-offset:2px; }
+.site-shell .interview-primary { width:100%;min-height:54px;border-radius:10px;font-size:16px; }
+.site-shell .interview-history { margin-top:32px;padding-top:24px;border-top:1px solid var(--border); }
+.site-shell .interview-history h2 { margin:0 0 13px;color:var(--heading);font-size:18px; }
+.site-shell .interview-history ul { padding:0;margin:0;list-style:none; }
+.site-shell .interview-history li { display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);color:var(--heading);font-size:14px; }
+.site-shell .interview-history time,.site-shell .interview-history>p { color:var(--body); }
+@media (max-width:520px) { .site-shell .interview-main { padding-block:40px; }.site-shell .interview-card { padding:25px 20px; }.site-shell .interview-card h1 { font-size:27px; }.site-shell .interview-history li { font-size:13px; } }
 .site-shell .logout:disabled { cursor:wait;opacity:.78; }
 .site-shell .hero-demo { position:relative;z-index:1;width:min(100%,500px);margin-inline:auto;padding:22px;border:1px solid var(--border);border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 22px 55px rgba(15,23,42,.1); }
 .site-shell .hero-demo-top { display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--border);color:var(--body);font-size:13px;font-weight:600; }
