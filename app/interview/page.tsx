@@ -1,17 +1,18 @@
 import { redirect } from "next/navigation";
-import { Brand } from "@/components/brand";
-import { LogoutButton } from "@/components/logout-button";
+import { WorkspaceLayout } from "@/components/workspace-layout";
 import { createClient } from "@/lib/supabase/server";
 import type { InterviewSessionSummary } from "@/lib/questions";
-import { logout } from "../dashboard/actions";
 import { InterviewFlow } from "./interview-flow";
 
-export default async function InterviewPage() {
+export default async function InterviewPage({ searchParams }: { searchParams: Promise<{ session?: string }> }) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data } = await supabase.from("interview_sessions").select("id, role, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5);
+  const { session: sessionId } = await searchParams;
+  const { data } = await supabase.from("interview_sessions").select("id, role, created_at, answers").eq("user_id", user.id).order("created_at", { ascending: false }).limit(10);
+  const sessions = data ?? [];
+  const selectedSession = sessionId ? sessions.find((session) => session.id === sessionId) ?? null : null;
 
-  return <div className="site-shell dashboard-shell"><header className="dashboard-topbar"><div className="container dashboard-topbar-inner"><Brand/><div className="account-actions"><span className="account-email">{user.email}</span><form action={logout}><LogoutButton/></form></div></div></header><main className="container interview-main"><InterviewFlow initialSessions={(data ?? []) as InterviewSessionSummary[]}/></main><footer className="footer"><div className="container">Built for students preparing for placements.</div></footer></div>;
+  return <WorkspaceLayout email={user.email ?? ""}><InterviewFlow initialSessions={sessions as InterviewSessionSummary[]} selectedSession={selectedSession as InterviewSessionSummary | null}/></WorkspaceLayout>;
 }

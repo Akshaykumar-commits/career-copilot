@@ -73,3 +73,26 @@ create policy "Users can insert their own interview sessions"
   with check ((select auth.uid()) = user_id);
 
 grant select, insert on public.interview_sessions to authenticated;
+
+-- Career Copilot activity log for resume checks, skill gaps, and roadmap tasks.
+create table if not exists public.activities (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users on delete cascade,
+  type text,
+  data jsonb,
+  created_at timestamptz default now()
+);
+
+alter table public.activities enable row level security;
+
+create policy "Users can read their own activities"
+  on public.activities for select
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "Users can insert their own activities"
+  on public.activities for insert
+  to authenticated
+  with check ((select auth.uid()) = user_id);
+
+grant select, insert on public.activities to authenticated;
